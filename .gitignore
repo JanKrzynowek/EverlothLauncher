@@ -1,0 +1,25 @@
+# Zależności (pobierane przez npm install)
+node_modules/
+
+# Wyniki budowania aplikacji (electron-builder tworzy tu pliki .exe)
+dist/
+release/
+build/
+
+# Pliki tymczasowe i logi błędów
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Pliki konfiguracyjne środowiska (jeśli będziesz ich używać w przyszłości)
+.env
+
+# Pliki systemowe i ustawienia edytorów kodu
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Pliki gry i dane lokalne (np. auth.json, mody, assety)
+.everloth/

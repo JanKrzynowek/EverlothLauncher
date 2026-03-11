@@ -32,17 +32,13 @@
           <img id="user-skin" src="" alt="Skin" />
           <span id="user-name">Gracz</span>
           <button id="logout-btn" title="Wyloguj">✕</button>
-          <div class="wallet-container">
-            <span class="coin-icon">💵</span>
-            <span id="user-balance">0</span>
-          </div>
         </div>
       </div>
       <div id="server-info" class="glass-panel">
         Serwer: <span id="server-status-text">...</span>
       </div>
     </div>
-    
+
     <div class="center-logo">
       <h1>EVERLOTH</h1>
     </div>
@@ -65,18 +61,64 @@
           step="1"
           value="6"
         />
-        <label for="install-path-input" style="margin-top: 15px;">Folder instalacyjny:</label>
-        <div style="display: flex; gap: 5px; margin-bottom: 15px;">
-          <input type="text" id="install-path-input" readonly style="width: 100%; padding: 5px; background: #333; border: 1px solid #555; color: #ddd; font-family: monospace;">
+        <label for="install-path-input" style="margin-top: 15px"
+          >Folder instalacyjny:</label
+        >
+        <div style="display: flex; gap: 5px; margin-bottom: 15px">
+          <input
+            type="text"
+            id="install-path-input"
+            readonly
+            style="
+              width: 100%;
+              padding: 5px;
+              background: #333;
+              border: 1px solid #555;
+              color: #ddd;
+              font-family: monospace;
+            "
+          />
           <button id="browse-path-btn">...</button>
         </div>
-        <div style="margin-bottom: 15px; text-align: left; display: flex; align-items: center;">
-          <input type="checkbox" id="close-launcher-checkbox" style="accent-color: #d4af37; width: 20px; height: 20px; margin-right: 10px; cursor: pointer;">
-          <label for="close-launcher-checkbox" style="display: inline; font-size: 16px; margin-bottom: 0; cursor: pointer;">Zamknij po uruchomieniu</label>
+        <div
+          style="
+            margin-bottom: 15px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <input
+            type="checkbox"
+            id="close-launcher-checkbox"
+            style="
+              accent-color: #d4af37;
+              width: 20px;
+              height: 20px;
+              margin-right: 10px;
+              cursor: pointer;
+            "
+          />
+          <label
+            for="close-launcher-checkbox"
+            style="
+              display: inline;
+              font-size: 16px;
+              margin-bottom: 0;
+              cursor: pointer;
+            "
+            >Zamknij po uruchomieniu</label
+          >
         </div>
-        <button id="open-folder-btn" class="settings-btn">Otwórz folder gry</button>
-        <button id="repair-btn" class="settings-btn danger">Napraw pliki</button>
-        <button id="save-settings-btn" class="settings-btn primary">Zapisz i Zamknij</button>
+        <button id="open-folder-btn" class="settings-btn">
+          Otwórz folder gry
+        </button>
+        <button id="repair-btn" class="settings-btn danger">
+          Napraw pliki
+        </button>
+        <button id="save-settings-btn" class="settings-btn primary">
+          Zapisz i Zamknij
+        </button>
       </div>
     </div>
 
@@ -85,10 +127,10 @@
     </div>
 
     <!-- POWIADOMIENIE O AKTUALIZACJI -->
-    <div id="update-notification" style="display: none;">
+    <div id="update-notification" style="display: none">
       <div class="update-info">
         <span id="update-text"></span>
-        <div id="update-progress-wrapper" style="display: none;">
+        <div id="update-progress-wrapper" style="display: none">
           <div id="update-progress-fill"></div>
         </div>
       </div>

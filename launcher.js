@@ -32,7 +32,9 @@ const repairBtn = document.getElementById("repair-btn");
 const installPathInput = document.getElementById("install-path-input");
 const browsePathBtn = document.getElementById("browse-path-btn");
 const openFolderBtn = document.getElementById("open-folder-btn");
-const closeLauncherCheckbox = document.getElementById("close-launcher-checkbox");
+const closeLauncherCheckbox = document.getElementById(
+  "close-launcher-checkbox",
+);
 const ramSlider = document.getElementById("ram-slider");
 const ramValue = document.getElementById("ram-value");
 const progressBar = document.getElementById("progress-bar");
@@ -52,7 +54,18 @@ function playClickSound() {
   }
 }
 
-[closeBtn, settingsBtn, loginBtn, logoutBtn, playBtn, saveSettingsBtn, repairBtn, browsePathBtn, openFolderBtn, updateBtn].forEach((el) => {
+[
+  closeBtn,
+  settingsBtn,
+  loginBtn,
+  logoutBtn,
+  playBtn,
+  saveSettingsBtn,
+  repairBtn,
+  browsePathBtn,
+  openFolderBtn,
+  updateBtn,
+].forEach((el) => {
   if (el) {
     el.addEventListener("click", () => {
       if (!el.disabled) playClickSound();
@@ -81,7 +94,8 @@ function updatePaths() {
 
 updatePaths(); // Ustaw ścieżki przy starcie
 
-const versionUrl = "https://everloth.com/version.json";
+const versionUrl =
+  "https://raw.githubusercontent.com/JanKrzynowek/EverlothLauncher/main/version.json";
 const serverIp = "everloth.com";
 
 let userAuth = null;
@@ -105,7 +119,8 @@ if (savedRam) {
 // Otwieranie modala
 settingsBtn.addEventListener("click", () => {
   installPathInput.value = getRootPath();
-  closeLauncherCheckbox.checked = localStorage.getItem("closeLauncher") === "true";
+  closeLauncherCheckbox.checked =
+    localStorage.getItem("closeLauncher") === "true";
   settingsModal.style.display = "flex";
 });
 
@@ -128,7 +143,9 @@ saveSettingsBtn.addEventListener("click", () => {
   settingsModal.style.display = "none";
 
   if (oldPath !== newPath && newPath && newPath.trim() !== "") {
-    alert("Ścieżka instalacji została zmieniona. Aplikacja zostanie ponownie uruchomiona, aby zastosować zmiany.");
+    alert(
+      "Ścieżka instalacji została zmieniona. Aplikacja zostanie ponownie uruchomiona, aby zastosować zmiany.",
+    );
     window.location.reload();
   }
 });
@@ -155,7 +172,12 @@ repairBtn.addEventListener("click", () => {
   // Sprawdź integralność: czy folder versions istnieje, jeśli gra jest zainstalowana?
   const integrityOk = !isInstalled || fs.existsSync(versionsPath);
 
-  if (!integrityOk || confirm("Czy chcesz wymusić naprawę plików? Spowoduje to konieczność ponownej instalacji.")) {
+  if (
+    !integrityOk ||
+    confirm(
+      "Czy chcesz wymusić naprawę plików? Spowoduje to konieczność ponownej instalacji.",
+    )
+  ) {
     if (fs.existsSync(localVersionPath)) {
       fs.unlinkSync(localVersionPath);
     }
@@ -175,6 +197,7 @@ repairBtn.addEventListener("click", () => {
 const runeChars = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛈᛇᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
 
 function createRune() {
+  if (!runesContainer) return;
   const rune = document.createElement("div");
   rune.innerText = runeChars[Math.floor(Math.random() * runeChars.length)];
   rune.classList.add("rune");
@@ -200,19 +223,25 @@ async function updateServerStatus() {
     if (response.data.online) {
       serverStatusText.innerText = `ONLINE (${response.data.players.online}/${response.data.players.max})`;
       serverStatusText.className = "status-online";
-      runesContainer.classList.remove("offline");
-      runesContainer.classList.add("online");
+      if (runesContainer) {
+        runesContainer.classList.remove("offline");
+        runesContainer.classList.add("online");
+      }
     } else {
       serverStatusText.innerText = "OFFLINE";
       serverStatusText.className = "status-offline";
-      runesContainer.classList.add("offline");
-      runesContainer.classList.remove("online");
+      if (runesContainer) {
+        runesContainer.classList.add("offline");
+        runesContainer.classList.remove("online");
+      }
     }
   } catch (e) {
     serverStatusText.innerText = "Nieznany";
     serverStatusText.className = "status-offline";
-    runesContainer.classList.add("offline");
-    runesContainer.classList.remove("online");
+    if (runesContainer) {
+      runesContainer.classList.add("offline");
+      runesContainer.classList.remove("online");
+    }
   }
 }
 
@@ -263,7 +292,7 @@ async function quickModCheck() {
   if (!localInfo.files) return;
 
   status.innerText = "Weryfikacja plików gry...";
-  
+
   // Optymalizacja: Asynchroniczne sprawdzanie plików (dużo szybsze niż pętla)
   const checkPromises = localInfo.files.map(async (file) => {
     try {
@@ -289,7 +318,9 @@ async function quickModCheck() {
         if (!fs.existsSync(fileDir)) fs.mkdirSync(fileDir, { recursive: true });
 
         try {
-          const res = await axios.get(file.downloads[0], { responseType: 'arraybuffer' });
+          const res = await axios.get(file.downloads[0], {
+            responseType: "arraybuffer",
+          });
           fs.writeFileSync(filePath, Buffer.from(res.data));
           downloadedCount++;
           status.innerText = `Naprawianie: ${downloadedCount}/${missingFiles.length}`;
@@ -357,7 +388,9 @@ async function launchGame() {
     try {
       const javaCheck = spawnSync("java", ["-version"]);
       if (javaCheck.error) {
-        throw new Error("Nie wykryto instalacji Java. Upewnij się, że Java jest zainstalowana i dodana do zmiennej PATH.");
+        throw new Error(
+          "Nie wykryto instalacji Java. Upewnij się, że Java jest zainstalowana i dodana do zmiennej PATH.",
+        );
       }
     } catch (e) {
       throw new Error("Błąd weryfikacji Java: " + e.message);
@@ -380,12 +413,12 @@ async function launchGame() {
         "-XX:MaxGCPauseMillis=50",
         "-XX:G1HeapRegionSize=32M",
         "-XX:+ParallelRefProcEnabled", // Przyspiesza procesy GC
-        "-XX:+PerfDisableSharedMem"    // Eliminuje przycięcia przy wysokim użyciu dysku
+        "-XX:+PerfDisableSharedMem", // Eliminuje przycięcia przy wysokim użyciu dysku
       ],
       detached: true,
       overrides: {
-        maxSockets: 64 // Znacznie przyspiesza sprawdzanie/pobieranie assetów Minecrafta
-      }
+        maxSockets: 64, // Znacznie przyspiesza sprawdzanie/pobieranie assetów Minecrafta
+      },
     };
 
     // Na Windowsie używamy javaw zamiast java, aby ukryć dodatkowe okno konsoli
@@ -435,7 +468,9 @@ async function launchGame() {
 
 // Nowa funkcja do pobierania i instalacji paczki
 async function downloadAndInstallPack(packUrl, isUpdate = false) {
-  status.innerText = isUpdate ? "Pobieranie aktualizacji..." : "Pobieranie paczki .mrpack...";
+  status.innerText = isUpdate
+    ? "Pobieranie aktualizacji..."
+    : "Pobieranie paczki .mrpack...";
   setProgress(0);
   try {
     if (!fs.existsSync(rootPath)) {
@@ -472,20 +507,29 @@ async function downloadAndInstallPack(packUrl, isUpdate = false) {
     let oldFilePaths = new Set();
     if (isUpdate && fs.existsSync(localVersionPath)) {
       try {
-        const oldVersionInfo = JSON.parse(fs.readFileSync(localVersionPath, 'utf-8'));
+        const oldVersionInfo = JSON.parse(
+          fs.readFileSync(localVersionPath, "utf-8"),
+        );
         if (oldVersionInfo.files) {
-          oldVersionInfo.files.forEach(file => oldFilePaths.add(file.path));
+          oldVersionInfo.files.forEach((file) => oldFilePaths.add(file.path));
         }
       } catch (e) {
-        console.warn("Nie można odczytać starej listy plików do porównania:", e);
+        console.warn(
+          "Nie można odczytać starej listy plików do porównania:",
+          e,
+        );
       }
     }
 
     const newFiles = indexData.files;
-    const newFilePaths = new Set(newFiles.map(f => f.path));
+    const newFilePaths = new Set(newFiles.map((f) => f.path));
 
-    const filesToRemove = isUpdate ? [...oldFilePaths].filter(p => !newFilePaths.has(p)) : [];
-    const filesToDownload = isUpdate ? newFiles.filter(f => !oldFilePaths.has(f.path)) : newFiles;
+    const filesToRemove = isUpdate
+      ? [...oldFilePaths].filter((p) => !newFilePaths.has(p))
+      : [];
+    const filesToDownload = isUpdate
+      ? newFiles.filter((f) => !oldFilePaths.has(f.path))
+      : newFiles;
 
     // 3. Usuń niepotrzebne pliki
     if (filesToRemove.length > 0) {
@@ -569,7 +613,7 @@ async function downloadAndInstallPack(packUrl, isUpdate = false) {
     const newVersionInfo = {
       version: remotePackInfo.version,
       dependencies: indexData.dependencies, // np. { minecraft: '1.20.1', 'fabric-loader': '0.14.21' }
-      files: indexData.files // Zapisujemy listę plików do późniejszej weryfikacji
+      files: indexData.files, // Zapisujemy listę plików do późniejszej weryfikacji
     };
     fs.writeFileSync(localVersionPath, JSON.stringify(newVersionInfo));
 
@@ -605,7 +649,10 @@ async function checkInstallationAndUpdates() {
     playBtn.innerText = "GRAJ";
     playBtn.dataset.action = "play";
     // Jeśli gra jest zainstalowana, odblokuj przycisk natychmiast (nie czekaj na sieć)
-    if (!playBtn.innerHTML.includes("spinner") && playBtn.innerText !== "W GRZE") {
+    if (
+      !playBtn.innerHTML.includes("spinner") &&
+      playBtn.innerText !== "W GRZE"
+    ) {
       playBtn.disabled = false;
     }
     status.innerText = "Sprawdzanie aktualizacji...";
@@ -621,7 +668,12 @@ async function checkInstallationAndUpdates() {
     remotePackInfo = response.data; // np. { version: '1.1.0', url: '...' }
 
     // Jeśli użytkownik już uruchomił grę (przycisk zablokowany/zmieniony), nie przeszkadzaj
-    if (localVersion && (playBtn.disabled || playBtn.innerText === "W GRZE" || playBtn.innerHTML.includes("spinner"))) {
+    if (
+      localVersion &&
+      (playBtn.disabled ||
+        playBtn.innerText === "W GRZE" ||
+        playBtn.innerHTML.includes("spinner"))
+    ) {
       return;
     }
 
@@ -642,8 +694,13 @@ async function checkInstallationAndUpdates() {
   } catch (e) {
     console.warn("Błąd sprawdzania aktualizacji:", e.message);
     status.innerText = "Nie można połączyć się z serwerem aktualizacji.";
-    
-    if (localVersion && (playBtn.disabled || playBtn.innerText === "W GRZE" || playBtn.innerHTML.includes("spinner"))) {
+
+    if (
+      localVersion &&
+      (playBtn.disabled ||
+        playBtn.innerText === "W GRZE" ||
+        playBtn.innerHTML.includes("spinner"))
+    ) {
       return;
     }
 
@@ -744,7 +801,7 @@ playBtn.addEventListener("click", async () => {
 
   playBtn.disabled = true;
   const action = playBtn.dataset.action;
-  
+
   // Dodaj spinner do przycisku
   playBtn.innerHTML = `${playBtn.innerText} <span class="spinner"></span>`;
   toggleInputs(true); // Zablokuj interfejs na czas akcji
@@ -754,7 +811,7 @@ playBtn.addEventListener("click", async () => {
       if (remotePackInfo && remotePackInfo.url) {
         await downloadAndInstallPack(remotePackInfo.url, action === "update");
         await checkInstallationAndUpdates();
-        
+
         // Przygotowanie do uruchomienia po instalacji
         playBtn.disabled = true;
         playBtn.innerHTML = "URUCHAMIANIE <span class='spinner'></span>";
@@ -788,7 +845,9 @@ function verifyIntegrity() {
     try {
       fs.unlinkSync(localVersionPath);
       status.innerText = "Wykryto brak plików gry. Zaktualizowano status.";
-      alert("Wykryto uszkodzenie plików gry (brak folderu versions). Instalacja została zresetowana. Proszę zainstalować grę ponownie.");
+      alert(
+        "Wykryto uszkodzenie plików gry (brak folderu versions). Instalacja została zresetowana. Proszę zainstalować grę ponownie.",
+      );
     } catch (e) {
       console.error("Błąd weryfikacji integralności:", e);
     }
